@@ -1,31 +1,30 @@
-# Neki Ki Deewar — Landing Page
+# Neki Ki Deewar — ABGSS Landing Page
 
-Hindi-first responsive landing page for the Neki Ki Deewar community clothing donation initiative.
+A responsive Hindi-first fundraising campaign landing page for **Neki Ki Deewar**, an initiative of **Akhil Bhartiya Gramodyog Seva Sansthan (ABGSS)**, Bahraich, Uttar Pradesh.
 
-## Source and built output
+## Project structure
 
-- **`src/`** — editable, unbuilt HTML/CSS/JavaScript and original NGO photographs (`src/assets/`). CSS and JS are currently inline in `src/index.html`.
-- **`dist/`** — ready-to-host built output, including the same HTML and image assets.
-- **`scripts/build.mjs`** — generates `dist/` by copying the static source.
-- **`package.json`** — build command; no external dependencies are required.
-- **`.openai/hosting.json`** — ChatGPT Sites hosting configuration that serves `dist/`.
+- `src/` — editable static HTML, CSS, JavaScript and campaign assets
+- `dist/` — matching deployable build output
+- `scripts/build.mjs` — copies `src/` into `dist/`
+- `.openai/hosting.json` — ChatGPT Sites deployment configuration
+- `docs/public-ngo-profile.md` — public-facing information drawn from supplied NGO documents
 
-## Build and run
+## Build
 
-Requires Node.js 18+.
+Node.js 18+:
 
 ```bash
 npm run build
 ```
 
-To preview, serve `dist/` with any static web server or open `dist/index.html` directly in a browser.
+The project has no bundling or transpilation; `src/` and `dist/` are intentionally the same after build.
 
-**Why src and dist look identical:** This project is plain HTML/CSS/JavaScript, not React or Next.js. There is no bundling or transpilation, so the build copies source files rather than minifying them. You can edit `src/index.html` and regenerate `dist/` with `npm run build`.
+## Assets and publication notes
 
-## Production integration still pending
-
-- Donation amount selector is a UI demo. No payment is processed.
-- Volunteer form is a UI demo. No data is submitted or stored.
-- Verify NGO contact/legal details, policies, image permissions, and payment gateway before real fundraising.
+- Official ABGSS logo supplied by the organizer.
+- Original organizer activity photos and AI-assisted illustrative composites are distinct; the site labels illustrative images accordingly.
+- Sensitive documents such as Aadhaar, tax returns, registration scans and other personal records are **not included** in this repository.
+- Donation CTA and volunteer form are UI demos; connect verified payment, support and privacy workflows before fundraising.
 
 Live preview: https://neki-ki-deewar-faizan-2026.faizansiddiqui.chatgpt.site
