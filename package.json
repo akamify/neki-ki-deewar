@@ -1,0 +1,12 @@
+{
+  "name": "neki-ki-deewar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hindi-first NGO landing page",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
