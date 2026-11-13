@@ -4,9 +4,18 @@
   "private": true,
   "description": "Hindi-first NGO landing page",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "node scripts/check-site.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

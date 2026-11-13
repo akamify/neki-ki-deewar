@@ -1,30 +1,51 @@
-# Neki Ki Deewar — ABGSS Landing Page
+# Neki Ki Deewar — Next.js
 
-A responsive Hindi-first fundraising campaign landing page for **Neki Ki Deewar**, an initiative of **Akhil Bhartiya Gramodyog Seva Sansthan (ABGSS)**, Bahraich, Uttar Pradesh.
+Hindi-first ABGSS campaign website using Next.js App Router and React. Existing branding, sections, responsive styles, photographs and illustration labels are preserved.
 
-## Project structure
+## Run locally
 
-- `src/` — editable static HTML, CSS, JavaScript and campaign assets
-- `dist/` — matching deployable build output
-- `scripts/build.mjs` — copies `src/` into `dist/`
-- `.openai/hosting.json` — ChatGPT Sites deployment configuration
-- `docs/public-ngo-profile.md` — public-facing information drawn from supplied NGO documents
+Use Node.js 20.9+ and npm.
 
-## Build
-
-Node.js 18+:
-
-```bash
-npm run build
+```powershell
+npm install
+npm run dev
 ```
 
-The project has no bundling or transpilation; `src/` and `dist/` are intentionally the same after build.
+Open http://localhost:3000.
 
-## Assets and publication notes
+```powershell
+npm run build
+npm run check
+npm start
+```
 
-- Official ABGSS logo supplied by the organizer.
-- Original organizer activity photos and AI-assisted illustrative composites are distinct; the site labels illustrative images accordingly.
-- Sensitive documents such as Aadhaar, tax returns, registration scans and other personal records are **not included** in this repository.
-- Donation CTA and volunteer form are UI demos; connect verified payment, support and privacy workflows before fundraising.
+The check command validates built HTML for required sections, duplicate IDs, broken anchors, missing images and Razorpay checkout. Run `npm test` for payment security and verification tests with mocked provider responses. The old scripts/build.mjs entry point now also runs the Next.js build.
 
-Live preview: https://neki-ki-deewar-faizan-2026.faizansiddiqui.chatgpt.site
+## Structure
+
+- src/app/layout.jsx — Hindi document, SEO metadata and fonts.
+- src/app/page.jsx — landing page section order; replaces the conflicted src/index.html.
+- src/app/globals.css — responsive styles and accessibility.
+- src/components/sections/ — Hero, About, Mission, HowItWorks and the other page sections.
+- src/components/Header.jsx — interactive mobile navigation.
+- src/components/DonationForm.jsx — amount selection and validation.
+- src/components/VolunteerForm.jsx — validated WhatsApp draft with email/phone fallback.
+- src/components/Brand.jsx and Footer.jsx — shared branding and footer.
+- public/assets/ — logo, photographs and campaign illustrations.
+- docs/ — NGO profile and payment integration plan.
+
+Presentation sections are Server Components. Interactive navigation and forms use client-side React. Old DOM mutation scripts have been replaced by components.
+
+## Payments and volunteers
+
+Donations use Razorpay Standard Checkout with server-side order creation, signature verification and captured-payment checks. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as server environment variables; never commit real keys. See [Razorpay setup and operations](docs/payment-integration.md). Live credentials enable real payments; automated tests use mocked responses. Volunteer interest opens a WhatsApp draft for the NGO; the visitor reviews and sends it. This is not an automatic registration or email submission.
+
+The landing page is prerendered at build time. Next.js serves dynamic payment API routes alongside it; static export is not configured. Payment records are available in the Razorpay Dashboard; this app does not generate tax receipts or maintain a separate donation database.
+
+## Hosting
+
+Use a host with Next.js server support. Production commands are npm run build and npm start. The previous static dist copy build is retired. .openai/hosting.json records the previous ChatGPT Sites deployment: its dist setting is legacy and must be adapted before reusing that hosting workflow. This migration does not update the previously published website.
+
+## Assets
+
+The official ABGSS logo and organizer photos are retained. AI-assisted campaign illustrations remain labelled separately from actual event photographs. Sensitive NGO documents are not included.

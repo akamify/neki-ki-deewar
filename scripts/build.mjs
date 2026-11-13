@@ -1,13 +1,7 @@
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+// Compatibility entry point for callers of the previous static build script.
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
-
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = join(root, 'src');
-const output = join(root, 'dist');
-
-// Static source: copy original HTML and assets into deployment output.
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output, { recursive: true });
-cpSync(source, output, { recursive: true });
-console.log('Built static site into dist/');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const result = spawnSync(process.execPath, [fileURLToPath(new URL('../node_modules/next/dist/bin/next', import.meta.url)), 'build'], { cwd: root, stdio: 'inherit' });
+if (result.error) throw result.error;
+process.exit(result.status ?? 1);
