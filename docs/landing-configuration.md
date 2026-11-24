@@ -80,3 +80,12 @@ Before launch, submit a staging volunteer enquiry and verify the admin source/in
 `npm run check:env` prints only required variable names and present/missing/format results. It never prints secret values and makes no provider requests. It validates configuration presence, not live service health.
 
 Validation completed: 21 Neki unit tests, 14 Shiksha unit tests, both production builds/site-output checks, environment presence/format checks and 52 shared-admin integration checks passed. The enquiry browser test uses mock SMTP and a temporary database; real inbox delivery and deployed DNS/HTTPS still need the hosting configuration above.
+
+
+## Donation minimum and donor data
+
+All three applications accept custom one-time donations from INR 1 to INR 100,000. Select Other / custom amount and enter 1 for a one-rupee checkout. Server amounts are in paise: INR 1 = 100 paise; values below 100 paise are rejected. Main-site frontend input, API validation and original minimum placeholder follow this range. Donation preset buttons remain shortcuts; they do not change the minimum custom amount.
+
+Donor email and phone come from the verified Razorpay payment's email/contact fields. Donor name is taken only from payment notes.donor_name when it exists; the current checkout integration does not guarantee that name is supplied and uses Donor as a fallback. A cardholder name is not assumed to identify the donor. Captured amount, payment ID and order ID are fetched from provider records and checked against the locally tracked order.
+
+The receipt email is sent to the saved donor email. The template's donor_email placeholder displays that address. contact_email is the organisation's receipt issuer email from main Settings, not the donor. Missing/invalid donor email results in Email unavailable; no address is guessed. Receipt email sending still requires the reviewed template, main Brevo sender and active worker/webhook configuration.
