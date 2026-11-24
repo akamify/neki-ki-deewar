@@ -29,7 +29,7 @@ The check command validates built HTML for required sections, duplicate IDs, bro
 - src/components/sections/ — Hero, About, Mission, HowItWorks and the other page sections.
 - src/components/Header.jsx — interactive mobile navigation.
 - src/components/DonationForm.jsx — amount selection and validation.
-- src/components/VolunteerForm.jsx — validated WhatsApp draft with email/phone fallback.
+- src/components/VolunteerForm.jsx — submitted volunteer enquiries, shared admin inbox and optional WhatsApp follow-up.
 - src/components/Brand.jsx and Footer.jsx — shared branding and footer.
 - public/assets/ — logo, photographs and campaign illustrations.
 - docs/ — NGO profile and payment integration plan.
@@ -38,7 +38,7 @@ Presentation sections are Server Components. Interactive navigation and forms us
 
 ## Payments and volunteers
 
-Donations use Razorpay Standard Checkout with server-side order creation, signature verification and captured-payment checks. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as server environment variables; never commit real keys. See [Razorpay setup and operations](docs/payment-integration.md). Live credentials enable real payments; automated tests use mocked responses. Volunteer interest opens a WhatsApp draft for the NGO; the visitor reviews and sends it. This is not an automatic registration or email submission.
+Donations use Razorpay Standard Checkout with server-side order creation, signature verification and captured-payment checks. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as server environment variables; never commit real keys. See [Razorpay setup and operations](docs/payment-integration.md). Live credentials enable real payments; automated tests use mocked responses. The volunteer enquiry form saves submitted details in the shared MongoDB admin inbox and attempts a Brevo notification to the NGO. A WhatsApp follow-up link is available after successful submission.
 
 The landing page is prerendered at build time. Next.js serves dynamic payment API routes alongside it; static export is not configured. Orders, verified payments and donation acknowledgements are saved in the same MongoDB database as the main ABGSS admin, in campaign-specific collections. View payments and export reports at `https://abgss.org/admin/payments`. See [shared payment setup](docs/shared-payments.md).
 
@@ -49,3 +49,5 @@ Use a host with Next.js server support. Production commands are npm run build an
 ## Assets
 
 The official ABGSS logo and organizer photos are retained. AI-assisted campaign illustrations remain labelled separately from actual event photographs. Sensitive NGO documents are not included.
+
+Hosting/domain mapping, credentials and enquiry setup: [landing configuration](docs/landing-configuration.md).

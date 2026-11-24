@@ -35,7 +35,8 @@ export default function Faq() {
           <details>
             <summary>क्या मैं volunteer बन सकता हूँ?</summary>
             <p>
-              जी हाँ। फॉर्म भरकर WhatsApp draft खोलें और टीम को संदेश भेजें।
+              जी हाँ। फॉर्म भरकर Send enquiry दबाएँ। आपकी जानकारी ABGSS टीम के पास
+              सुरक्षित हो जाएगी। इसके बाद चाहें तो WhatsApp पर भी संपर्क कर सकते हैं।
               टीम से उपलब्ध अवसर और आगे की प्रक्रिया की पुष्टि करें।
             </p>
           </details>

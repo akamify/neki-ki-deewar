@@ -11,3 +11,5 @@ Manage records at `https://abgss.org/admin/payments` using the landing tabs, sea
 See `ngofoundation/docs/landing-payments.md` in the workspace for the full collection map, deployment and verification instructions. The shared `payment-sources.mjs` and `payment-ledger.mjs` copies are maintained from the main project using `node scripts/sync-payment-ledger.mjs --write`. Never commit `.env` or provider secrets.
 
 New receipts queue an email job in the shared `receiptEmails` collection. The main deployment supplies Brevo, the editable template and the worker/central webhook. This landing does not need SMTP credentials. Deploy both updated landing code and the main app to enable this flow.
+
+This project is hosted at `https://bhukhe-ko-bhojan.abgss.org`. Its source remains Neki Ki Deewar. The new volunteer/enquiry submission is saved in the shared admin Enquiries inbox and uses local Brevo SMTP credentials for NGO notifications. See [landing configuration](landing-configuration.md).
