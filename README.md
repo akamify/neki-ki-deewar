@@ -40,7 +40,7 @@ Presentation sections are Server Components. Interactive navigation and forms us
 
 Donations use Razorpay Standard Checkout with server-side order creation, signature verification and captured-payment checks. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as server environment variables; never commit real keys. See [Razorpay setup and operations](docs/payment-integration.md). Live credentials enable real payments; automated tests use mocked responses. Volunteer interest opens a WhatsApp draft for the NGO; the visitor reviews and sends it. This is not an automatic registration or email submission.
 
-The landing page is prerendered at build time. Next.js serves dynamic payment API routes alongside it; static export is not configured. Payment records are available in the Razorpay Dashboard; this app does not generate tax receipts or maintain a separate donation database.
+The landing page is prerendered at build time. Next.js serves dynamic payment API routes alongside it; static export is not configured. Orders, verified payments and donation acknowledgements are saved in the same MongoDB database as the main ABGSS admin, in campaign-specific collections. View payments and export reports at `https://abgss.org/admin/payments`. See [shared payment setup](docs/shared-payments.md).
 
 ## Hosting
 
