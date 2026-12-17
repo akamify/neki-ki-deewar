@@ -28,13 +28,19 @@ function loadCheckout() {
 }
 
 async function postPayment(path, body) {
-  const response = await fetch(`/api/donations/${path}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body), signal: AbortSignal.timeout(25000),
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Unable to complete the payment request.');
-  return data;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch(`/api/donations/${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body), signal: controller.signal,
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Unable to complete the payment request.');
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function rememberPayment(payment) {
@@ -136,11 +142,11 @@ export default function DonationForm() {
       document.body.classList.remove('checkout-open');
       inFlight.current = false;
       setBusy(false);
-      setMessage(error.name === 'TimeoutError' ? 'भुगतान सेवा से संपर्क में समय लग रहा है। कृपया थोड़ी देर बाद प्रयास करें।' : error.message || 'Checkout could not open. Please try again.');
+      setMessage(error.name === 'AbortError' ? 'भुगतान सेवा से संपर्क में समय लग रहा है। कृपया थोड़ी देर बाद प्रयास करें।' : error.message || 'Checkout could not open. Please try again.');
     }
   }
 
-  return <div className="donate-panel" id="contribute-form">
+  return <div className="donate-panel" id="contribute-form" tabIndex={-1}>
     <div className="micro">CONTRIBUTE TO THE CAUSE</div>
     <h3>अपना सहयोग चुनें</h3>
     <p className="note">कोई भी सहयोग छोटा नहीं होता। अपनी सहयोग राशि चुनें।</p>
@@ -148,7 +154,7 @@ export default function DonationForm() {
       <div className="amounts" role="group" aria-label="Donation amount">
         {[200, 500, 1000].map(amount => <button type="button" disabled={busy || Boolean(pending)} className={`amount${customAmount === '' && selectedAmount === amount ? ' active' : ''}`} aria-pressed={customAmount === '' && selectedAmount === amount} key={amount} onClick={() => { setSelectedAmount(amount); setCustomAmount(''); setMessage(''); setPaid(false); }}>₹{amount.toLocaleString('en-IN')}</button>)}
       </div>
-      <label className="sr-only" htmlFor="custom">Other Amount (₹)</label>
+      <label className="amount-label" htmlFor="custom">Other Amount (₹)</label>
       <input id="custom" className="field" type="number" inputMode="decimal" min="1" max="100000" step="0.01" disabled={busy || Boolean(pending)} placeholder="Other Amount (₹)" value={customAmount} onChange={event => { setCustomAmount(event.target.value); setMessage(''); setPaid(false); }} />
       <button type="submit" disabled={busy || Boolean(pending)} className="btn full-width">{busy ? 'Please wait…' : 'Donate securely with Razorpay ↗'}</button>
     </form>

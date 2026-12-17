@@ -1,7 +1,7 @@
 import './globals.css';
 import { siteOrigin } from '../lib/site-url.mjs';
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#126b52' };
+export const viewport = { viewportFit: 'cover', width: 'device-width', initialScale: 1, themeColor: '#126b52' };
 
 export const metadata = {
   ...(siteOrigin ? { metadataBase: new URL(siteOrigin), alternates: { canonical: '/' } } : {}),

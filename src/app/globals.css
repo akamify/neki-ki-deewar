@@ -899,3 +899,34 @@ body.checkout-open .sticky-donate { visibility: hidden; pointer-events: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+
+.campaign-dock { display: none; }
+@media (max-width: 700px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .campaign-dock {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    position: fixed;
+    z-index: 90;
+    inset: auto 0 0;
+    gap: 4px;
+    padding: 7px max(12px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: #fffdf8;
+    border-top: 1px solid #d7dfd6;
+    box-shadow: 0 -4px 20px #173b2912;
+  }
+  .campaign-dock a {
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+    min-height: 48px; border-radius: 12px; color: #244c3c;
+    font: 700 15px/1.25 system-ui, sans-serif; text-decoration: none;
+  }
+  .campaign-dock .dock-give { background: #15553f; color: white; }
+  .campaign-dock a:active { background: #e1eee6; color: #174936; }
+  body:has(input:focus, select:focus, textarea:focus, form[aria-busy="true"], button[aria-expanded="true"]) .campaign-dock { display: none; }
+  #contribute-form { scroll-margin-top: 88px; }
+  #contribute-form input { font-size: 16px; }
+  #contribute-form button, #contribute-form input { min-height: 48px; }
+  #contribute-form [role="status"]:not(:empty) { margin-block: 12px; padding: 12px; background: #eef6ef; border-radius: 10px; color: #214331; overflow-wrap: anywhere; }
+}
+
+.amount-label { display: block; margin-top: 12px; font-weight: 600; }

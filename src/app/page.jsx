@@ -34,5 +34,9 @@ export default function Home() {
    <CallToAction />
    </main><RegistrationBand />
    <Footer />
-   <div className="sticky-donate"><a href="#contribute-form" className="btn">अभी सहयोग करें ↗</a></div></>;
+   <nav className="campaign-dock" aria-label="Campaign shortcuts">
+      <a href="#mission">Mission</a>
+      <a href="#volunteer">Volunteer</a>
+      <a className="dock-give" href="#contribute-form"><span aria-hidden="true">♥</span> Donate</a>
+    </nav></>;
 }

@@ -184,3 +184,22 @@ test('one rupee checkout creates an order for exactly 100 paise', async () => {
   assert.equal(readOrder(result.orderToken).amount, 100);
   assert.throws(() => validateAmount(99));
 });
+
+test('production checkout pins the campaign domain if APP_ORIGIN is absent', async t => {
+  const publicUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const mode = process.env.NODE_ENV;
+  t.after(() => {
+    if (publicUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = publicUrl;
+    if (mode === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = mode;
+  });
+  process.env.NODE_ENV = 'production';
+  delete process.env.NEXT_PUBLIC_SITE_URL;
+  for (const action of ['order', 'verify']) {
+    assert.deepEqual(await readPaymentRequest(request('{}', { origin: 'https://bhukhon-ko-bhojan.abgss.org' }), action), {});
+    await assert.rejects(readPaymentRequest(request('{}'), action), e => e.status === 403);
+  }
+  process.env.NEXT_PUBLIC_SITE_URL = 'https://staging.example/';
+  assert.deepEqual(await readPaymentRequest(request('{}', { origin: 'https://staging.example' }), 'verify'), {});
+});
