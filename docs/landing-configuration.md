@@ -6,7 +6,7 @@ The project names and chosen hosting subdomains differ. Use this mapping exactly
 
 | Project folder / content | Public origin | Admin source |
 | --- | --- | --- |
-| `neki-ki-deewar` | `https://bhukhe-ko-bhojan.abgss.org` | Neki Ki Deewar |
+| `neki-ki-deewar` | `https://bhukhon-ko-bhojan.abgss.org` | Neki Ki Deewar |
 | `shiksha-na-ruke` | `https://neki-ki-deewar.abgss.org` | Shiksha Na Ruke |
 | `ngofoundation` | `https://abgss.org` | Main Website |
 
@@ -18,7 +18,7 @@ Both `APP_ORIGIN` and `NEXT_PUBLIC_SITE_URL` must match the public origin of the
 | --- | --- | --- |
 | `MONGODB_URI`, `MONGODB_DB` | Required, same database as main | Required, same database as main |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Required, same merchant/key pair as main | Required, same merchant/key pair as main |
-| `APP_ORIGIN`, `NEXT_PUBLIC_SITE_URL` | `https://bhukhe-ko-bhojan.abgss.org` | `https://neki-ki-deewar.abgss.org` |
+| `APP_ORIGIN`, `NEXT_PUBLIC_SITE_URL` | `https://bhukhon-ko-bhojan.abgss.org` | `https://neki-ki-deewar.abgss.org` |
 | `BREVO_SMTP_LOGIN`, `BREVO_SMTP_KEY`, `BREVO_SENDER_EMAIL` | Required for NGO enquiry-notification emails | Not used; there is no submitted enquiry form |
 | `BREVO_SENDER_NAME` | Optional sender name | Not used |
 | `CONTACT_RECIPIENT_EMAIL` | Fallback NGO inbox; admin Contact Details recipient overrides it | Not used |
