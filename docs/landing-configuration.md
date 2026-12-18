@@ -84,7 +84,7 @@ Validation completed: 21 Neki unit tests, 14 Shiksha unit tests, both production
 
 ## Donation minimum and donor data
 
-All three applications accept custom one-time donations from INR 1 to INR 100,000. Select Other / custom amount and enter 1 for a one-rupee checkout. Server amounts are in paise: INR 1 = 100 paise; values below 100 paise are rejected. Main-site frontend input, API validation and original minimum placeholder follow this range. Donation preset buttons remain shortcuts; they do not change the minimum custom amount.
+All three applications accept custom one-time donations from INR 50 to INR 100,000. Donate Now opens the donor form with a blank amount and optional presets. Continuing from the donation card carries the selected amount. The form records the donor’s name and receipt email and accepts an optional WhatsApp number.
 
 Donor email and phone come from the verified Razorpay payment's email/contact fields. Donor name is taken only from payment notes.donor_name when it exists; the current checkout integration does not guarantee that name is supplied and uses Donor as a fallback. A cardholder name is not assumed to identify the donor. Captured amount, payment ID and order ID are fetched from provider records and checked against the locally tracked order.
 
